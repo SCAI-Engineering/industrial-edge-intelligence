@@ -47,9 +47,8 @@ section{padding:96px 0}
 .btn:hover{background:#c5f3e2}
 
 /* Interactive stack */
-.model svg{display:block;width:100%;height:auto;overflow:visible}
-.model text{font-family:Archivo,Arial,sans-serif}
-.beam{transition:opacity .25s}.tile{transition:fill .25s,stroke .25s}.hit{cursor:pointer}
+.art{position:relative;aspect-ratio:1/.94;margin:0 -10px 10px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .35s}.art img.on{opacity:1}
 .pick{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge);margin-top:4px}
 .pick button{font:inherit;font-size:1rem;line-height:1.25;background:none;border:0;color:#fff;padding:11px 8px;min-height:62px;cursor:pointer}
 .pick button+button{border-left:1px solid var(--edge)}
@@ -69,6 +68,13 @@ section{padding:96px 0}
 .matrix tr>:last-child{background:var(--pale);padding-left:26px;width:37%}
 .matrix thead th:last-child{color:var(--green);font-weight:650;padding-top:16px}
 
+.uses{padding-top:0}
+.uses figure{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;margin:44px 0 0;background:var(--dark);color:#fff;align-items:center}
+.uses figure img{display:block;width:100%;height:100%;object-fit:cover}
+.uses .flip img{order:2}.uses .flip{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);margin-top:10px}
+.uses figcaption{padding:34px 38px}.uses figcaption h3{font-size:1.75rem;letter-spacing:-.025em}
+.uses figcaption p{margin-top:12px;color:var(--dim)}
+.small{margin-top:16px;color:var(--soft);font-size:1rem}
 /* Architecture */
 .arch{background:var(--pale)}
 .tiers{margin-top:44px;display:grid;gap:6px}
@@ -86,9 +92,8 @@ section{padding:96px 0}
 .key .n:before{background:none;box-shadow:inset 0 0 0 1px #6f867e}
 
 /* Proof */
-.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:46px;border-top:2px solid var(--mint)}
-.targets article{padding:26px 30px 4px 0}
-.targets article+article{border-left:1px solid var(--edge);padding-left:30px}
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:46px}
+.targets img{display:block;width:100%;height:auto;margin-bottom:22px}
 .targets h3{font-size:1.6rem;letter-spacing:-.02em}
 .targets .chipname{color:var(--mint);margin-top:2px}
 .targets p+p{margin-top:12px;color:var(--dim)}
@@ -128,22 +133,22 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
  .matrix tr>:last-child{padding:12px 16px;margin-top:4px}
  .matrix td:before{content:attr(data-l);display:block;color:var(--soft);font-size:1rem}
  .matrix tr>:last-child:before{color:var(--green);font-weight:650}
+ .uses{padding-top:0}.uses figure,.uses .flip{grid-template-columns:minmax(0,1fr)}.uses .flip img{order:0}.uses figcaption{padding:22px 22px 28px}
  .tier{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}
  .targets{grid-template-columns:minmax(0,1fr)}
- .targets article,.targets article+article{border-left:0;padding:22px 0}
- .targets article+article{border-top:1px solid var(--edge)}
+ .targets{gap:40px}
  .pair{margin-top:34px}.facts{grid-template-columns:minmax(0,1fr)}
  .code{font-size:.78rem;padding:14px}
 }
 @media(max-width:480px){.pick{grid-template-columns:repeat(2,1fr)}.pick button:nth-child(3){border-left:0}.pick button:nth-child(n+3){border-top:1px solid var(--edge)}.status{min-height:6.3em}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beam,.tile{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art img{transition:none}}
 </style>
 </head>
 <body>
 <div class="dark">
 <header class="wrap top">
  <a class="brand" href="#top">IEIP<span>by SCAI Engineering</span></a>
- <nav aria-label="Main"><a href="#platform">Platform</a><a href="#architecture">Architecture</a><a href="#proof">Proof</a><a href="#contact">Contact</a></nav>
+ <nav aria-label="Main"><a href="#platform">Platform</a><a href="#applications">Applications</a><a href="#architecture">Architecture</a><a href="#proof">Proof</a><a href="#contact">Contact</a></nav>
 </header>
 <div class="wrap hero" id="top">
  <div>
@@ -152,7 +157,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
   <div class="actions"><a class="btn" href="#contact">Talk to SCAI</a><a href="#proof">See it on three targets</a></div>
  </div>
  <div class="model">
-  <div id="stack"></div>
+  <div class="art" id="art"><img src="images/stack-npu.webp" width="1200" height="1200" alt="Three layers. Machine and utilities applications on top, the IEIP platform in the middle, and four hardware options below. The NPU is connected." data-i="2" class="on" fetchpriority="high"></div>
   <div class="pick" role="group" aria-label="Choose the hardware">
    <button type="button" data-t="0" aria-pressed="false">x86 PC<small>Tested</small></button><button type="button" data-t="1" aria-pressed="false">Arm CPU<small>Tested</small></button><button type="button" data-t="2" aria-pressed="true">NPU<small>Tested</small></button><button type="button" data-t="3" aria-pressed="false">Raspberry Pi<small>Next</small></button>
   </div>
@@ -164,7 +169,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
 <main>
 <section id="platform"><div class="wrap">
  <h2>Change one part. Keep the rest.</h2>
- <p class="lead">Edge AI is often built around one chip, one protocol and one machine, so a change to any of them spreads through the whole project. IEIP keeps the three apart.</p>
+ <p class="lead">Industrial AI projects often start with one chip, one protocol and one machine, and end up welded to all three. IEIP keeps them apart, so the next project starts from what you already have.</p>
  <table class="matrix">
   <thead><tr><th scope="col">When this changes</th><th scope="col">You swap</th><th scope="col">This stays the same</th></tr></thead>
   <tbody>
@@ -175,9 +180,19 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
  </table>
 </div></section>
 
+<section class="uses" id="applications"><div class="wrap">
+ <h2>One platform, two very different jobs</h2>
+ <p class="lead">Both example applications run on the same IEIP code. Each one only brings its own signals, limits and calculations.</p>
+ <figure><img src="images/machine.webp" width="1500" height="930" loading="lazy" alt="Illustration of an electric motor with a sensor wired to a small IEIP device">
+  <figcaption><h3>Machine monitoring</h3><p>Follows a motor’s temperature and vibration. One spike isn’t enough to raise an alarm: IEIP waits for a second high reading, ignores faulty ones, and closes the alert only after the motor has settled.</p></figcaption></figure>
+ <figure class="flip"><img src="images/utilities.webp" width="1500" height="930" loading="lazy" alt="Illustration of a water pipe with a valve, pressure gauge and power meter wired to a small IEIP device">
+  <figcaption><h3>Building utilities</h3><p>Follows voltage, power, energy and water pressure. It flags high demand and uses a model to estimate the cooling load from recent power readings.</p></figcaption></figure>
+ <p class="small">Pictures are 3D illustrations. Both applications run in our lab on simulated data.</p>
+</div></section>
+
 <section class="arch" id="architecture"><div class="wrap">
  <h2>One platform between your applications and your hardware</h2>
- <p class="lead">Made for equipment makers and system integrators. IEIP works alongside the middleware you already use, and runs on the local device without needing the cloud.</p>
+ <p class="lead">Made for equipment makers and system integrators. IEIP works with the middleware you already use and runs on the local device, so the analysis doesn’t depend on the cloud.</p>
  <div class="tiers">
   <div class="tier"><div><h3>Applications</h3><p>What your customer sees</p></div><ul class="items"><li>Machine monitoring</li><li>Building utilities</li><li class="next">Predictive maintenance</li><li class="next">Quality inspection</li></ul></div>
   <div class="tier core"><div><h3>IEIP</h3><p>The shared intelligence layer</p></div><ul class="items"><li>Data checks and units</li><li>Rules and alerts</li><li>Moving averages</li><li>Model inference</li><li>Traceable predictions</li><li>Optional local storage</li></ul></div>
@@ -189,11 +204,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
 
 <section class="dark" id="proof"><div class="wrap">
  <h2>Same application, three compute targets</h2>
- <p class="lead">We ran one application, which estimates a building’s cooling load, on a PC and on both processors of an NXP i.MX93 board.</p>
+ <p class="lead">“Hardware-agnostic” is easy to say, so we tested it. The same cooling application ran on a PC and on both processors of an NXP i.MX93 board.</p>
  <div class="targets">
-  <article><h3>x86 PC</h3><p class="chipname">Desktop processor</p><p>Runs the original model. This is where applications are developed.</p></article>
-  <article><h3>Arm CPU</h3><p class="chipname">Cortex-A55, NXP i.MX93</p><p>Runs the same application and the same model file on an embedded board.</p></article>
-  <article><h3>NPU</h3><p class="chipname">Ethos-U65, NXP i.MX93</p><p>Runs the same application on the AI accelerator, with a compiled 8-bit version of the model.</p></article>
+  <article><img src="images/chip-x86.webp" width="1000" height="620" loading="lazy" alt="Illustration of an x86 processor"><h3>x86 PC</h3><p class="chipname">Desktop processor</p><p>Runs the original model. This is where applications are developed.</p></article>
+  <article><img src="images/chip-arm.webp" width="1000" height="620" loading="lazy" alt="Illustration of an embedded Arm board"><h3>Arm CPU</h3><p class="chipname">Cortex-A55, NXP i.MX93</p><p>Runs the same application and the same model file on an embedded board.</p></article>
+  <article><img src="images/chip-npu.webp" width="1000" height="620" loading="lazy" alt="Illustration of an AI accelerator chip"><h3>NPU</h3><p class="chipname">Ethos-U65, NXP i.MX93</p><p>Runs the same application on the AI accelerator, with a compiled 8-bit version of the model.</p></article>
  </div>
  <div class="pair">
   <div><h3>Switching is a setting, not a rewrite</h3>
@@ -246,36 +261,18 @@ python3 -m \
 
 <script>
 (function(){
-var cx=310,W=232,Hh=80,sel=2;
-var chips=[['x86',.3,.3],['A55',.7,.3],['NPU',.3,.7],['Pi',.7,.7]];
-var say=['<b>x86 PC.</b> The reference target. The cooling application runs here with the original model.','<b>Arm Cortex-A55, on the NXP i.MX93.</b> The same cooling application and the same model file, on an embedded board.','<b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same cooling application runs on the AI accelerator, using a model compiled for it.','<b>Raspberry Pi is next.</b> We haven’t tested it yet. The application and platform layers are designed to stay as they are.'];
-function P(a,b,cy){return [cx+(a-b)*W,cy+(a+b-1)*Hh]}
-function poly(q,at){return '<polygon points="'+q.map(function(p){return p.map(function(n){return n.toFixed(1)}).join(',')}).join(' ')+'" '+at+'/>'}
-function slab(a,b,s,cy,t,top,side,edge,cls){ // raised square, a/b centre, s half size
- var A=P(a-s,b-s,cy-t),B=P(a+s,b-s,cy-t),C=P(a+s,b+s,cy-t),D=P(a-s,b+s,cy-t),d=function(p){return [p[0],p[1]+t]};
- return poly([D,C,d(C),d(D)],'fill="'+side+'" stroke="'+edge+'" class="tile"')+poly([C,B,d(B),d(C)],'fill="'+side+'" stroke="'+edge+'" class="tile"')+poly([A,B,C,D],'fill="'+top+'" stroke="'+edge+'" class="tile'+(cls||'')+'"')}
-function word(t,a,b,cy,size,fill){var p=P(a,b,cy);return '<text transform="matrix(.945 .326 -.945 .326 '+p[0].toFixed(1)+' '+p[1].toFixed(1)+')" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="750" fill="'+fill+'">'+t+'</text>'}
-function beam(a,b,y1,y2,on,dash){var x=P(a,b,0)[0],o=(a+b-1)*Hh;return '<path class="beam" d="M'+x+' '+(y1+o)+'V'+(y2+o)+'" stroke="'+(on?'#9ae5c9':'#3b525a')+'" stroke-width="'+(on?5:1.5)+'"'+(dash?' stroke-dasharray="6 6"':'')+'/>'}
-function draw(){
- var ya=92,yp=290,yh=476,next=sel===3,c=chips[sel];
- var s='<svg viewBox="0 0 620 566" role="img" aria-label="Three layers. Two applications on top, the IEIP platform in the middle, and four hardware options below. '+['The x86 PC','The Arm CPU','The NPU','Raspberry Pi, which is planned,'][sel]+' is connected.">';
- // hardware
- s+=poly([P(0,0,yh),P(1,0,yh),P(1,1,yh),P(0,1,yh)],'fill="#18262d" stroke="#3b525a"');
- chips.forEach(function(k,i){var on=i===sel;s+='<g class="hit" data-t="'+i+'">'+slab(k[1],k[2],.155,yh,16,on?(next?'#2b4a45':'#9ae5c9'):'#24373f',on?(next?'#1c332f':'#4fa88b'):'#17252b',on?'#c5f3e2':'#57727b')+word(k[0],k[1],k[2],yh-16,27,on?(next?'#c5f3e2':'#10191f'):'#c3d0d4')+'</g>'});
- s+=beam(c[1],c[2],yh-20,yp+10,true,next);
- // platform
- s+=slab(.5,.5,.5,yp,20,'#1b7a66','#0d4539','#9ae5c9')+word('IEIP',.5,.5,yp-20,98,'#fff');
- // applications
- s+=beam(.76,.24,yp-20,ya,true)+beam(.24,.76,yp-20,ya,true);
- s+=poly([P(0,0,ya),P(1,0,ya),P(1,1,ya),P(0,1,ya)],'fill="#18262d" stroke="#3b525a"');
- s+=slab(.24,.76,.21,ya,12,'#e9f0ed','#9fb3ac','#fff')+word('Utilities',.24,.76,ya-12,21,'#10191f')+slab(.76,.24,.21,ya,12,'#e9f0ed','#9fb3ac','#fff')+word('Machine',.76,.24,ya-12,21,'#10191f');
- [['Applications',ya],['Platform',yp],['Hardware',yh]].forEach(function(l){s+='<text x="0" y="'+(l[1]-52)+'" font-size="20" font-weight="600" fill="#dbe5e7">'+l[0]+'</text>'});
- document.getElementById('stack').innerHTML=s+'</svg>';
- document.getElementById('status').innerHTML=say[sel];
- document.querySelectorAll('.pick button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.t===sel)});
+var names=['x86','arm','npu','pi'],label=['The x86 PC','The Arm CPU','The NPU','Raspberry Pi, which is planned,'];
+var say=['<b>x86 PC.</b> Where applications are developed. The cooling application runs here with the original model.','<b>Arm Cortex-A55, on the NXP i.MX93.</b> The same cooling application and the same model file, on an embedded board.','<b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same cooling application runs on the AI accelerator, using a model compiled for it.','<b>Raspberry Pi is next.</b> We haven’t tested it yet. The application and platform layers are designed to stay as they are.'];
+var art=document.getElementById('art');
+function img(i){var m=art.querySelector('[data-i="'+i+'"]');if(!m){m=new Image(1200,1200);m.dataset.i=i;m.alt='Three layers. Machine and utilities applications on top, the IEIP platform in the middle, and four hardware options below. '+label[i]+' is connected.';m.src='images/stack-'+names[i]+'.webp';art.appendChild(m)}return m}
+function pick(i){
+ var m=img(i),show=function(){if(document.querySelector('.pick [aria-pressed=true]').dataset.t!=i)return;art.querySelectorAll('img').forEach(function(x){x.classList.toggle('on',x===m);x.setAttribute('aria-hidden',x!==m)})};
+ document.querySelectorAll('.pick button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.t===i)});
+ document.getElementById('status').innerHTML=say[i];
+ if(m.complete)requestAnimationFrame(show);else m.onload=show;
 }
-document.querySelector('.model').addEventListener('click',function(e){var t=e.target.closest('[data-t]');if(t){sel=+t.dataset.t;draw()}});
-draw();
+document.querySelector('.pick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(+b.dataset.t)});
+addEventListener('load',function(){setTimeout(function(){[0,1,3].forEach(function(i){img(i).setAttribute('aria-hidden','true')})},600)});
 })();
 </script>
 </body></html>
