@@ -68,13 +68,6 @@ section{padding:96px 0}
 .matrix tr>:last-child{background:var(--pale);padding-left:26px;width:37%}
 .matrix thead th:last-child{color:var(--green);font-weight:650;padding-top:16px}
 
-.uses{padding-top:0}
-.uses figure{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;margin:44px 0 0;background:var(--dark);color:#fff;align-items:center}
-.uses figure img{display:block;width:100%;height:100%;object-fit:cover}
-.uses .flip img{order:2}.uses .flip{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);margin-top:10px}
-.uses figcaption{padding:34px 38px}.uses figcaption h3{font-size:1.75rem;letter-spacing:-.025em}
-.uses figcaption p{margin-top:12px;color:var(--dim)}
-.small{margin-top:16px;color:var(--soft);font-size:1rem}
 /* Architecture */
 .arch{background:var(--pale)}
 .tiers{margin-top:44px;display:grid;gap:6px}
@@ -133,7 +126,6 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
  .matrix tr>:last-child{padding:12px 16px;margin-top:4px}
  .matrix td:before{content:attr(data-l);display:block;color:var(--soft);font-size:1rem}
  .matrix tr>:last-child:before{color:var(--green);font-weight:650}
- .uses{padding-top:0}.uses figure,.uses .flip{grid-template-columns:minmax(0,1fr)}.uses .flip img{order:0}.uses figcaption{padding:22px 22px 28px}
  .tier{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}
  .targets{grid-template-columns:minmax(0,1fr)}
  .targets{gap:40px}
@@ -148,7 +140,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
 <div class="dark">
 <header class="wrap top">
  <a class="brand" href="#top">IEIP<span>by SCAI Engineering</span></a>
- <nav aria-label="Main"><a href="#platform">Platform</a><a href="#applications">Applications</a><a href="#architecture">Architecture</a><a href="#proof">Proof</a><a href="#contact">Contact</a></nav>
+ <nav aria-label="Main"><a href="#platform">Platform</a><a href="#architecture">Architecture</a><a href="#proof">Proof</a><a href="#contact">Contact</a></nav>
 </header>
 <div class="wrap hero" id="top">
  <div>
@@ -157,11 +149,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
   <div class="actions"><a class="btn" href="#contact">Talk to SCAI</a><a href="#proof">See it on three targets</a></div>
  </div>
  <div class="model">
-  <div class="art" id="art"><img src="images/stack-npu.webp" width="1200" height="1200" alt="Three layers. Machine and utilities applications on top, the IEIP platform in the middle, and four hardware options below. The NPU is connected." data-i="2" class="on" fetchpriority="high"></div>
+  <div class="art" id="art"><img src="images/stack-npu.webp" width="1200" height="1200" alt="Three layers. Your applications on top, the IEIP platform in the middle, and four hardware options below. The NPU is connected." data-i="2" class="on" fetchpriority="high"></div>
   <div class="pick" role="group" aria-label="Choose the hardware">
    <button type="button" data-t="0" aria-pressed="false">x86 PC<small>Tested</small></button><button type="button" data-t="1" aria-pressed="false">Arm CPU<small>Tested</small></button><button type="button" data-t="2" aria-pressed="true">NPU<small>Tested</small></button><button type="button" data-t="3" aria-pressed="false">Raspberry Pi<small>Next</small></button>
   </div>
-  <p class="status" id="status" aria-live="polite"><b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same cooling application runs on the AI accelerator, using a model compiled for it.</p>
+  <p class="status" id="status" aria-live="polite"><b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same test application runs on the AI accelerator, using a model compiled for it.</p>
  </div>
 </div>
 </div>
@@ -180,31 +172,21 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
  </table>
 </div></section>
 
-<section class="uses" id="applications"><div class="wrap">
- <h2>One platform, two very different jobs</h2>
- <p class="lead">Both example applications run on the same IEIP code. Each one only brings its own signals, limits and calculations.</p>
- <figure><img src="images/machine.webp" width="1500" height="930" loading="lazy" alt="Illustration of an electric motor with a sensor wired to a small IEIP device">
-  <figcaption><h3>Machine monitoring</h3><p>Follows a motor’s temperature and vibration. One spike isn’t enough to raise an alarm: IEIP waits for a second high reading, ignores faulty ones, and closes the alert only after the motor has settled.</p></figcaption></figure>
- <figure class="flip"><img src="images/utilities.webp" width="1500" height="930" loading="lazy" alt="Illustration of a water pipe with a valve, pressure gauge and power meter wired to a small IEIP device">
-  <figcaption><h3>Building utilities</h3><p>Follows voltage, power, energy and water pressure. It flags high demand and uses a model to estimate the cooling load from recent power readings.</p></figcaption></figure>
- <p class="small">Pictures are 3D illustrations. Both applications run in our lab on simulated data.</p>
-</div></section>
-
 <section class="arch" id="architecture"><div class="wrap">
  <h2>One platform between your applications and your hardware</h2>
  <p class="lead">Made for equipment makers and system integrators. IEIP works with the middleware you already use and runs on the local device, so the analysis doesn’t depend on the cloud.</p>
  <div class="tiers">
-  <div class="tier"><div><h3>Applications</h3><p>What your customer sees</p></div><ul class="items"><li>Machine monitoring</li><li>Building utilities</li><li class="next">Predictive maintenance</li><li class="next">Quality inspection</li></ul></div>
+  <div class="tier"><div><h3>Applications</h3><p>Yours, built on one shared interface</p></div><ul class="items"><li>Test app: motor data</li><li>Test app: building data</li><li class="next">Your application</li></ul></div>
   <div class="tier core"><div><h3>IEIP</h3><p>The shared intelligence layer</p></div><ul class="items"><li>Data checks and units</li><li>Rules and alerts</li><li>Moving averages</li><li>Model inference</li><li>Traceable predictions</li><li>Optional local storage</li></ul></div>
   <div class="tier"><div><h3>Hardware</h3><p>What it runs on</p></div><ul class="items"><li>x86 processors</li><li>Arm Cortex-A55</li><li>Arm Ethos-U65 NPU</li><li class="next">Raspberry Pi</li></ul></div>
   <div class="tier"><div><h3>Data sources</h3><p>Where readings come from</p></div><ul class="items"><li>MQTT</li><li>CSV replay</li><li>Simulator</li><li class="next">OPC UA</li><li class="next">Modbus</li><li class="next">Physical sensors</li></ul></div>
  </div>
- <p class="key"><span>Works in the lab today</span><span class="n">Planned</span></p>
+ <p class="key"><span>Works in the lab today</span><span class="n">Next</span></p>
 </div></section>
 
 <section class="dark" id="proof"><div class="wrap">
  <h2>Same application, three compute targets</h2>
- <p class="lead">“Hardware-agnostic” is easy to say, so we tested it. The same cooling application ran on a PC and on both processors of an NXP i.MX93 board.</p>
+ <p class="lead">“Hardware-agnostic” is easy to say, so we tested it. One small test application ran on a PC and on both processors of an NXP i.MX93 board.</p>
  <div class="targets">
   <article><img src="images/chip-x86.webp" width="1000" height="620" loading="lazy" alt="Illustration of an x86 processor"><h3>x86 PC</h3><p class="chipname">Desktop processor</p><p>Runs the original model. This is where applications are developed.</p></article>
   <article><img src="images/chip-arm.webp" width="1000" height="620" loading="lazy" alt="Illustration of an embedded Arm board"><h3>Arm CPU</h3><p class="chipname">Cortex-A55, NXP i.MX93</p><p>Runs the same application and the same model file on an embedded board.</p></article>
@@ -223,7 +205,7 @@ python3 -m \
   --compiled model.tflite --sha256 …</pre>
   </div>
   <div><h3>The answers agree</h3>
-   <p>On the board, CPU and NPU estimates differed by at most 0.033 kW. The limit we set was 0.057 kW.</p>
+   <p>The test application estimates a building’s cooling load. On the board, CPU and NPU results differed by at most 0.033 kW, within our limit of 0.057 kW.</p>
    <table class="vals"><thead><tr><th scope="col">Estimate</th><th scope="col">CPU</th><th scope="col">NPU model</th></tr></thead><tbody>
     <tr><th scope="row">1</th><td>6.069 kW</td><td>6.063 kW</td></tr><tr><th scope="row">2</th><td>6.076 kW</td><td>6.063 kW</td></tr><tr><th scope="row">3</th><td>6.033 kW</td><td>6.000 kW</td></tr><tr><th scope="row">4</th><td>6.016 kW</td><td>6.000 kW</td></tr></tbody></table>
    <p>NPU model values are calculated from the converted model. Input data is simulated.</p>
@@ -254,7 +236,7 @@ python3 -m \
 </main>
 
 <div class="dark close" id="contact"><div class="wrap">
- <div class="in"><div><h2>Which hardware do you need to run on?</h2><p class="lead">Tell us your processor, your protocol and what you want to monitor. We’ll tell you what fits today and what we’d need to add.</p></div>
+ <div class="in"><div><h2>Which hardware do you need to run on?</h2><p class="lead">Tell us your processor, your protocol and the application you have in mind. We’ll tell you what fits today and what we’d need to add.</p></div>
  <div><a class="btn" href="mailto:contact@scaiengineering.com?subject=IEIP">Email SCAI Engineering</a><p class="mail">contact@scaiengineering.com</p></div></div>
  <footer><span>© 2026 SCAI Engineering, Barcelona</span><span>Lab prototype, not a production release</span><a href="https://www.scaiengineering.com/">scaiengineering.com</a></footer>
 </div></div>
@@ -262,9 +244,9 @@ python3 -m \
 <script>
 (function(){
 var names=['x86','arm','npu','pi'],label=['The x86 PC','The Arm CPU','The NPU','Raspberry Pi, which is planned,'];
-var say=['<b>x86 PC.</b> Where applications are developed. The cooling application runs here with the original model.','<b>Arm Cortex-A55, on the NXP i.MX93.</b> The same cooling application and the same model file, on an embedded board.','<b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same cooling application runs on the AI accelerator, using a model compiled for it.','<b>Raspberry Pi is next.</b> We haven’t tested it yet. The application and platform layers are designed to stay as they are.'];
+var say=['<b>x86 PC.</b> Where applications are developed. Our test application runs here with the original model.','<b>Arm Cortex-A55, on the NXP i.MX93.</b> The same test application and the same model file, on an embedded board.','<b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same test application runs on the AI accelerator, using a model compiled for it.','<b>Raspberry Pi is next.</b> We haven’t tested it yet. The application and platform layers are designed to stay as they are.'];
 var art=document.getElementById('art');
-function img(i){var m=art.querySelector('[data-i="'+i+'"]');if(!m){m=new Image(1200,1200);m.dataset.i=i;m.alt='Three layers. Machine and utilities applications on top, the IEIP platform in the middle, and four hardware options below. '+label[i]+' is connected.';m.src='images/stack-'+names[i]+'.webp';art.appendChild(m)}return m}
+function img(i){var m=art.querySelector('[data-i="'+i+'"]');if(!m){m=new Image(1200,1200);m.dataset.i=i;m.alt='Three layers. Your applications on top, the IEIP platform in the middle, and four hardware options below. '+label[i]+' is connected.';m.src='images/stack-'+names[i]+'.webp';art.appendChild(m)}return m}
 function pick(i){
  var m=img(i),show=function(){if(document.querySelector('.pick [aria-pressed=true]').dataset.t!=i)return;art.querySelectorAll('img').forEach(function(x){x.classList.toggle('on',x===m);x.setAttribute('aria-hidden',x!==m)})};
  document.querySelectorAll('.pick button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.t===i)});
