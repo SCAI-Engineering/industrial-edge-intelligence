@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://scai-engineering.github.io/industrial-edge-intelligence/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IEIP: intelligence, not tied to hardware">
-<meta property="og:description" content="A hardware-agnostic platform for industrial edge AI. Same application on x86, Arm and NPU.">
+<meta property="og:description" content="A hardware-agnostic platform for industrial edge AI. Same application on x86, Arm, NPU and Raspberry Pi.">
 <meta property="og:url" content="https://scai-engineering.github.io/industrial-edge-intelligence/">
 <meta property="og:image" content="https://scai-engineering.github.io/industrial-edge-intelligence/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -85,7 +85,7 @@ section{padding:96px 0}
 .key .n:before{background:none;box-shadow:inset 0 0 0 1px #6f867e}
 
 /* Proof */
-.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:46px}
+.targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:46px}
 .targets img{display:block;width:100%;height:auto;margin-bottom:22px}
 .targets h3{font-size:1.6rem;letter-spacing:-.02em}
 .targets .chipname{color:var(--mint);margin-top:2px}
@@ -107,6 +107,11 @@ section{padding:96px 0}
 .stage ol{margin:0;padding:0;list-style:none}
 .stage li{border-top:1px solid #aebfb8;padding:18px 0}
 .stage li p{color:var(--soft)}
+.bars{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:20px}
+.stage .bars li{border:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:baseline}
+.bars b{font-size:1.45rem;letter-spacing:-.02em}
+.bars .bar{grid-column:1/-1;display:block;height:18px;width:var(--w);background:var(--green)}
+.note{margin-top:22px;color:var(--soft);font-size:1rem;max-width:60ch}
 .close{padding:84px 0 28px}
 .close .in{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
 .close .in>div:first-child{max-width:720px}
@@ -127,11 +132,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
  .matrix td:before{content:attr(data-l);display:block;color:var(--soft);font-size:1rem}
  .matrix tr>:last-child:before{color:var(--green);font-weight:650}
  .tier{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}
- .targets{grid-template-columns:minmax(0,1fr)}
- .targets{gap:40px}
+ .targets{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}
  .pair{margin-top:34px}.facts{grid-template-columns:minmax(0,1fr)}
  .code{font-size:.78rem;padding:14px}
 }
+@media(max-width:600px){.targets{grid-template-columns:minmax(0,1fr);gap:40px}}
 @media(max-width:480px){.pick{grid-template-columns:repeat(2,1fr)}.pick button:nth-child(3){border-left:0}.pick button:nth-child(n+3){border-top:1px solid var(--edge)}.status{min-height:6.3em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art img{transition:none}}
 </style>
@@ -146,12 +151,12 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
  <div>
   <h1>Intelligence, not tied to <em>hardware.</em></h1>
   <p class="lead">IEIP is a hardware-agnostic platform for industrial edge AI. Build your application once, then choose the processor or AI accelerator each project needs.</p>
-  <div class="actions"><a class="btn" href="#contact">Talk to SCAI</a><a href="#proof">See it on three targets</a></div>
+  <div class="actions"><a class="btn" href="#contact">Talk to SCAI</a><a href="#proof">See it on four targets</a></div>
  </div>
  <div class="model">
   <div class="art" id="art"><img src="images/stack-npu.webp" width="1200" height="1200" alt="Three layers. Your applications on top, the IEIP platform in the middle, and four hardware options below. The NPU is connected." data-i="2" class="on" fetchpriority="high"></div>
   <div class="pick" role="group" aria-label="Choose the hardware">
-   <button type="button" data-t="0" aria-pressed="false">x86 PC<small>Tested</small></button><button type="button" data-t="1" aria-pressed="false">Arm CPU<small>Tested</small></button><button type="button" data-t="2" aria-pressed="true">NPU<small>Tested</small></button><button type="button" data-t="3" aria-pressed="false">Raspberry Pi<small>Next</small></button>
+   <button type="button" data-t="0" aria-pressed="false">x86 PC<small>Tested</small></button><button type="button" data-t="1" aria-pressed="false">Arm CPU<small>Tested</small></button><button type="button" data-t="2" aria-pressed="true">NPU<small>Tested</small></button><button type="button" data-t="3" aria-pressed="false">Raspberry Pi<small>Tested</small></button>
   </div>
   <p class="status" id="status" aria-live="polite"><b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same test application runs on the AI accelerator, using a model compiled for it.</p>
  </div>
@@ -178,19 +183,20 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;ma
  <div class="tiers">
   <div class="tier"><div><h3>Applications</h3><p>Yours, built on one shared interface</p></div><ul class="items"><li>Test app: motor data</li><li>Test app: building data</li><li class="next">Your application</li></ul></div>
   <div class="tier core"><div><h3>IEIP</h3><p>The shared intelligence layer</p></div><ul class="items"><li>Data checks and units</li><li>Rules and alerts</li><li>Moving averages</li><li>Model inference</li><li>Traceable predictions</li><li>Optional local storage</li></ul></div>
-  <div class="tier"><div><h3>Hardware</h3><p>What it runs on</p></div><ul class="items"><li>x86 processors</li><li>Arm Cortex-A55</li><li>Arm Ethos-U65 NPU</li><li class="next">Raspberry Pi</li></ul></div>
+  <div class="tier"><div><h3>Hardware</h3><p>What it runs on</p></div><ul class="items"><li>x86 processors</li><li>Arm Cortex-A55</li><li>Arm Ethos-U65 NPU</li><li>Raspberry Pi 4</li></ul></div>
   <div class="tier"><div><h3>Data sources</h3><p>Where readings come from</p></div><ul class="items"><li>MQTT</li><li>CSV replay</li><li>Simulator</li><li class="next">OPC UA</li><li class="next">Modbus</li><li class="next">Physical sensors</li></ul></div>
  </div>
  <p class="key"><span>Works in the lab today</span><span class="n">Next</span></p>
 </div></section>
 
 <section class="dark" id="proof"><div class="wrap">
- <h2>Same application, three compute targets</h2>
- <p class="lead">“Hardware-agnostic” is easy to say, so we tested it. One small test application ran on a PC and on both processors of an NXP i.MX93 board.</p>
+ <h2>Same application, four compute targets</h2>
+ <p class="lead">“Hardware-agnostic” is easy to say, so we tested it. One small test application ran on a PC, on a Raspberry Pi 4, and on both processors of an NXP i.MX93 board.</p>
  <div class="targets">
   <article><img src="images/chip-x86.webp" width="1000" height="620" loading="lazy" alt="Illustration of an x86 processor"><h3>x86 PC</h3><p class="chipname">Desktop processor</p><p>Runs the original model. This is where applications are developed.</p></article>
   <article><img src="images/chip-arm.webp" width="1000" height="620" loading="lazy" alt="Illustration of an embedded Arm board"><h3>Arm CPU</h3><p class="chipname">Cortex-A55, NXP i.MX93</p><p>Runs the same application and the same model file on an embedded board.</p></article>
   <article><img src="images/chip-npu.webp" width="1000" height="620" loading="lazy" alt="Illustration of an AI accelerator chip"><h3>NPU</h3><p class="chipname">Ethos-U65, NXP i.MX93</p><p>Runs the same application on the AI accelerator, with a compiled 8-bit version of the model.</p></article>
+  <article><img src="images/chip-pi.webp" width="1000" height="620" loading="lazy" alt="Illustration of a Raspberry Pi style board"><h3>Raspberry Pi 4</h3><p class="chipname">Cortex-A72</p><p>Runs the same source code and model file, unchanged. Its 60,000 benchmark results match the i.MX93’s Arm CPU bit for bit.</p></article>
  </div>
  <div class="pair">
   <div><h3>Switching is a setting, not a rewrite</h3>
@@ -205,30 +211,43 @@ python3 -m \
   --compiled model.tflite --sha256 …</pre>
   </div>
   <div><h3>The answers agree</h3>
-   <p>The test application estimates a building’s cooling load. On the board, CPU and NPU results differed by at most 0.033 kW, within our limit of 0.057 kW.</p>
-   <table class="vals"><thead><tr><th scope="col">Estimate</th><th scope="col">CPU</th><th scope="col">NPU model</th></tr></thead><tbody>
+   <p>The test application estimates a building’s cooling load. In these four estimates, the NPU stays within 0.033 kW of the original model on the CPU. Our limit is 0.057 kW.</p>
+   <table class="vals"><thead><tr><th scope="col">Estimate</th><th scope="col">CPU, original model</th><th scope="col">NPU, 8-bit model</th></tr></thead><tbody>
     <tr><th scope="row">1</th><td>6.069 kW</td><td>6.063 kW</td></tr><tr><th scope="row">2</th><td>6.076 kW</td><td>6.063 kW</td></tr><tr><th scope="row">3</th><td>6.033 kW</td><td>6.000 kW</td></tr><tr><th scope="row">4</th><td>6.016 kW</td><td>6.000 kW</td></tr></tbody></table>
-   <p>NPU model values are calculated from the converted model. Input data is simulated.</p>
+   <p>Measured on the i.MX93 with simulated input data. We also ran the same 8-bit model on both chips with 10,000 inputs: 99.5% of the answers were identical, and the rest differed by one rounding step.</p>
    <h3 style="margin-top:28px">No silent switching</h3><p>If the chosen accelerator isn’t available, IEIP stops with a clear error. You always know which hardware produced a result.</p>
   </div>
  </div>
 </div></section>
 
+<section class="stage" id="speed"><div class="wrap">
+ <div><h2>The AI chip isn’t always the fastest</h2>
+  <p class="lead">For our very small test model, the ordinary CPU beat the AI accelerator. Handing work to an NPU takes time, and a model this small probably doesn’t earn it back. A larger model could turn this around.</p>
+  <p class="lead">That’s the point of staying hardware-agnostic: measure each option with your own model, then choose, without rebuilding the application.</p></div>
+ <div><h3>Time for one complete prediction on the i.MX93</h3>
+  <ul class="bars">
+   <li><span>CPU, 8-bit model</span><b>0.075 ms</b><i class="bar" style="--w:38.4%"></i></li>
+   <li><span>CPU, original model</span><b>0.115 ms</b><i class="bar" style="--w:58.7%"></i></li>
+   <li><span>NPU, 8-bit model</span><b>0.196 ms</b><i class="bar" style="--w:100%"></i></li>
+  </ul>
+  <p class="note">Shorter is faster. Median of three runs with 10,000 predictions each, December 2026. The 8-bit CPU version was built for this benchmark and isn’t part of the platform yet.</p></div>
+</div></section>
+
 <section><div class="wrap">
  <h2>Built to keep working</h2>
- <p class="lead">Tested on the i.MX93 board in our lab, December 2026.</p>
+ <p class="lead">Tested on real boards in our lab, December 2026. The first three results are from the i.MX93.</p>
  <div class="facts">
   <div><h3>Alerts survive a reboot</h3><p>With local storage on, two open alerts were still there after a restart and closed correctly, with no duplicates.</p></div>
   <div><h3>Silent sensors are noticed</h3><p>With a 5-second limit, IEIP raised the alert within 0.05 seconds of the deadline in all 20 runs.</p></div>
   <div><h3>Repeated messages are dropped</h3><p>From six MQTT messages, IEIP kept the five unique readings and discarded the repeat.</p></div>
-  <div><h3>The test suite runs on the target</h3><p>Of 427 software tests, 419 passed on the board, 8 were skipped and none failed.</p></div>
+  <div><h3>The test suite runs on the target</h3><p>No failures on either board: 419 tests passed on the i.MX93, and 436 on the Raspberry Pi 4 with a newer version. Eight were skipped on each.</p></div>
  </div>
 </div></section>
 
 <section class="stage"><div class="wrap">
- <div><h2>Where we are</h2><p class="lead">IEIP is a working lab prototype. It runs on real hardware with simulated data and a small test model. It hasn’t been used in a plant, and we haven’t measured NPU speed yet.</p></div>
+ <div><h2>Where we are</h2><p class="lead">IEIP is a working lab prototype. It runs on real hardware with simulated data and a small test model. It hasn’t been used in a plant yet.</p></div>
  <ol>
-  <li><h3>More hardware</h3><p>Add Raspberry Pi and compare speed and memory across every target.</p></li>
+  <li><h3>Larger models</h3><p>Find out where an AI accelerator starts to pay off, in speed and in energy.</p></li>
   <li><h3>Real devices</h3><p>Connect physical sensors through existing middleware.</p></li>
   <li><h3>A first industrial pilot</h3><p>Run on one real machine and measure the result.</p></li>
  </ol>
@@ -243,8 +262,8 @@ python3 -m \
 
 <script>
 (function(){
-var names=['x86','arm','npu','pi'],label=['The x86 PC','The Arm CPU','The NPU','Raspberry Pi, which is planned,'];
-var say=['<b>x86 PC.</b> Where applications are developed. Our test application runs here with the original model.','<b>Arm Cortex-A55, on the NXP i.MX93.</b> The same test application and the same model file, on an embedded board.','<b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same test application runs on the AI accelerator, using a model compiled for it.','<b>Raspberry Pi is next.</b> We haven’t tested it yet. The application and platform layers are designed to stay as they are.'];
+var names=['x86','arm','npu','pi'],label=['The x86 PC','The Arm CPU','The NPU','The Raspberry Pi'];
+var say=['<b>x86 PC.</b> Where applications are developed. Our test application runs here with the original model.','<b>Arm Cortex-A55, on the NXP i.MX93.</b> The same test application and the same model file, on an embedded board.','<b>Ethos-U65 NPU, on the NXP i.MX93.</b> The same test application runs on the AI accelerator, using a model compiled for it.','<b>Raspberry Pi 4.</b> The same source code and model file, unchanged. Results match the i.MX93’s Arm CPU bit for bit.'];
 var art=document.getElementById('art');
 function img(i){var m=art.querySelector('[data-i="'+i+'"]');if(!m){m=new Image(1200,1200);m.dataset.i=i;m.alt='Three layers. Your applications on top, the IEIP platform in the middle, and four hardware options below. '+label[i]+' is connected.';m.src='images/stack-'+names[i]+'.webp';art.appendChild(m)}return m}
 function pick(i){
